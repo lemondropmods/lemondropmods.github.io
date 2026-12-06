@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- A simple lemon drop -->
+  <ellipse cx="32" cy="34" rx="24" ry="18" fill="#ffe45c" stroke="#2b2233" stroke-width="3"/>
+  <path d="M8 34 L3 31 M56 34 L61 37" stroke="#2b2233" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="24" cy="28" rx="7" ry="3.5" fill="#fff" opacity="0.8"/>
+  <path d="M38 14 q4 -6 12 -5 q-3 7 -12 5z" fill="#ff8fb1" stroke="#2b2233" stroke-width="2.5"/>
+</svg>
