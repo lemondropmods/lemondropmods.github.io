@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <!-- Placeholder card art for Language Swap -->
+  <rect width="640" height="360" fill="#ffe45c"/>
+  <g fill="#fffdf6" stroke="#2b2233" stroke-width="5" stroke-linejoin="round">
+    <path d="M90 90 h170 a26 26 0 0 1 26 26 v80 a26 26 0 0 1 -26 26 h-110 l-40 34 v-34 h-20 a26 26 0 0 1 -26 -26 v-80 a26 26 0 0 1 26 -26z"/>
+    <path d="M380 120 h170 a26 26 0 0 1 26 26 v80 a26 26 0 0 1 -26 26 h-20 v34 l-40 -34 h-110 a26 26 0 0 1 -26 -26 v-80 a26 26 0 0 1 26 -26z" fill="#ff8fb1"/>
+  </g>
+  <g font-family="system-ui, sans-serif" font-weight="800" fill="#2b2233" text-anchor="middle">
+    <text x="175" y="185" font-size="80">Aa</text>
+    <text x="465" y="215" font-size="80">Яя</text>
+  </g>
+  <path d="M302 170 h34 m-12 -12 l12 12 l-12 12" fill="none" stroke="#2b2233" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

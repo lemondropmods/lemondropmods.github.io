@@ -9,26 +9,28 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <a class="skip" href="#mods">Skip to mods</a>
+  <a class="skip" href="#feed">Skip to mods</a>
 
-  <header class="site-header">
-    <img class="logo" src="assets/favicon.svg" alt="" width="56" height="56">
-    <h1>Lemondrop Mods</h1>
-    <p class="tagline">Small, sweet fixes and tools for The Sims 4.</p>
-  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <header class="brand">
+        <img class="logo" src="assets/favicon.svg" alt="" width="44" height="44">
+        <h1 class="brand-name">Lemondrop Mods</h1>
+        <p class="tagline">Small, sweet fixes and tools for The Sims 4.</p>
+      </header>
+      <div id="profile" class="profile"></div>
+    </aside>
 
-  <main id="mods">
-    <h2 class="section-title">Mods &amp; tools</h2>
-    <ul class="cards" id="cards">
+    <main id="feed" class="feed" aria-label="Mods">
       <!-- Cards are added by script.js -->
-    </ul>
-    <noscript>
-      <p class="note">
-        Turn on JavaScript to see the full list, or go straight to
-        <a href="https://lemondropmods.github.io/sims4-language-swap/">Language Swap</a>.
-      </p>
-    </noscript>
-  </main>
+      <noscript>
+        <p class="note">
+          Turn on JavaScript to see the full list, or go straight to
+          <a href="https://lemondropmods.github.io/sims4-language-swap/">Language Swap</a>.
+        </p>
+      </noscript>
+    </main>
+  </div>
 
   <footer class="site-footer">
     <p>
