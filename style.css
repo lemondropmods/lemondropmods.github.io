@@ -178,7 +178,7 @@ main {
   margin: 0.3rem 0;
 }
 
-.disclaimer {
+.site-footer .disclaimer {
   color: var(--ink-soft);
   max-width: 34rem;
   margin: 0.3rem auto;
