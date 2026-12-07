@@ -1,29 +1,29 @@
-// Sidebar info. Swap in your real coffee link here.
+// Sidebar info.
 const profile = {
   pfp: "assets/pfp.png",
   pfpAlt: "A Sim with curly pink hair and freckles, waving",
-  intro: "Hi! I make small, friendly mods and tools for The Sims 4. Grab a lemon drop and look around.",
-  github: "https://github.com/lemondropmods",
+  greeting: "Sul sul! ♡",
+  intro: "Welcome to Lemondrop Mods! I make mods and tools for The Sims 4.",
+  // Text links. Add more here once they have real URLs.
+  socials: [
+    { label: "GitHub", url: "https://github.com/lemondropmods" }
+  ],
   coffee: "#" // Placeholder, not shown yet: put your coffee link here
 };
 
-// GitHub mark (from GitHub's Octicons)
-const githubLogo = '<svg viewBox="0 0 16 16" width="36" height="36" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>';
-
-// Wrench icon (from Lucide, ISC license)
-const wrenchIcon = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>';
-
-// All mods live here. To add one, add an object to this array.
-// status: "live", "beta", or "soon"
-// video: a YouTube video ID (the part after "v="), or "" for none yet
+// All mods live here. Newest first: the first one shows as "Latest release".
+// category: shown under the entry and listed in the sidebar
+// status: "live", "beta", or "soon" (only non-live ones are shown)
+// video: a YouTube video ID (the part after "v="), or "" to hide the video section
 const mods = [
   {
     id: "language-swap",
     name: "Language Swap",
-    blurb: "Fixes a Sims 4 stuck in the wrong language. Runs in your browser, nothing is uploaded.",
+    blurb: "Fix a game stuck in the wrong language, right in your browser. No uploads required.",
+    category: "Utilities",
     status: "live",
     image: "assets/mods/language-swap.svg",
-    imageAlt: "Two speech bubbles: Aa on the left, an arrow, and Яя on the right",
+    imageAlt: "Aa, an arrow, and Яя on a cream card with a lemon-yellow frame",
     url: "https://lemondropmods.github.io/sims4-language-swap/",
     description: [
       "Is your Sims 4 stuck in the wrong language? Language Swap makes one small mod file that shows the game in the language you want.",
@@ -46,7 +46,6 @@ const mods = [
 ];
 
 const statusLabels = {
-  live: "Live",
   beta: "Beta",
   soon: "Coming soon"
 };
@@ -63,28 +62,51 @@ function el(tag, cls, text) {
   return node;
 }
 
-function makeStatus(status) {
-  return el("span", "status status-" + status, statusLabels[status] || status);
+function link(text, url, cls) {
+  const a = el("a", cls, text);
+  a.href = url;
+  return a;
+}
+
+function slug(text) {
+  return text.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+}
+
+function detailUrl(mod) {
+  return "mod.html?id=" + encodeURIComponent(mod.id);
 }
 
 function makeImage(mod) {
-  const img = el("img", "mod-img");
+  const img = el("img", "thumb");
   img.src = mod.image;
   img.alt = mod.imageAlt;
   img.width = 640;
   img.height = 360;
+  return img;
+}
 
-  // Wrench badge marks custom content, like in the game's catalog.
-  const badge = el("span", "cc-badge");
-  badge.innerHTML = wrenchIcon;
+// "Utilities · Beta"
+function makeMeta(mod) {
+  let text = mod.category;
+  if (statusLabels[mod.status]) {
+    text += " · " + statusLabels[mod.status];
+  }
+  return el("p", "meta", text);
+}
 
-  const thumb = el("div", "thumb");
-  thumb.append(img, badge);
-  return thumb;
+// Unique categories, in the order they first appear.
+function categories() {
+  const names = [];
+  for (const mod of mods) {
+    if (!names.includes(mod.category)) {
+      names.push(mod.category);
+    }
+  }
+  return names;
 }
 
 function renderProfile() {
-  const box = document.getElementById("profile");
+  const box = document.getElementById("about");
   if (!box) {
     return;
   }
@@ -92,57 +114,102 @@ function renderProfile() {
   const pfp = el("img", "pfp");
   pfp.src = profile.pfp;
   pfp.alt = profile.pfpAlt;
-  pfp.width = 120;
-  pfp.height = 120;
+  pfp.width = 240;
+  pfp.height = 240;
 
-  const intro = el("p", "intro", profile.intro);
+  const text = el("div", "about-text");
+  text.append(el("h2", "side-heading", profile.greeting), el("p", "intro", profile.intro));
 
-  // GitHub logo link. The coffee button is hidden for now.
-  const github = el("a", "icon-link");
-  github.href = profile.github;
-  github.setAttribute("aria-label", "Lemondrop Mods on GitHub");
-  github.innerHTML = githubLogo;
+  const socials = el("ul", "socials");
+  for (const item of profile.socials) {
+    const li = el("li");
+    li.append(link(item.label, item.url));
+    socials.append(li);
+  }
+  text.append(socials);
 
-  box.append(pfp, intro, github);
+  box.append(pfp, text);
+
+  // Browse by category
+  const browse = document.getElementById("browse");
+  if (!browse) {
+    return;
+  }
+  const list = el("ul", "browse-list");
+  const all = el("li");
+  all.append(link("All creations", "./#creations"));
+  list.append(all);
+  for (const name of categories()) {
+    const li = el("li");
+    li.append(link(name, "./?category=" + slug(name) + "#creations"));
+    list.append(li);
+  }
+  browse.append(el("h2", "side-heading", "Browse"), list);
 }
 
-function makeCard(mod) {
-  const card = el("article", "card");
+function makeEntry(mod) {
+  const entry = el("article", "entry");
 
-  const body = el("div", "card-body");
-  const title = el("h2", "card-title");
-  // This link covers the whole card, so the card is one click target.
-  const link = el("a", "card-link", mod.name);
-  link.href = "mod.html?id=" + encodeURIComponent(mod.id);
-  title.append(link);
+  // The picture and title both open the detail page.
+  // The picture link is skipped by Tab so each entry has one stop.
+  const pic = link("", detailUrl(mod), "thumb-link");
+  pic.tabIndex = -1;
+  pic.append(makeImage(mod));
 
-  body.append(makeStatus(mod.status), title, el("p", "", mod.blurb));
-  card.append(makeImage(mod), body);
-  return card;
+  const title = el("h3", "entry-title");
+  title.append(link(mod.name, detailUrl(mod)));
+
+  entry.append(pic, title, el("p", "entry-blurb", mod.blurb));
+
+  if (mod.url) {
+    const open = link("Open tool →", mod.url, "action");
+    open.setAttribute("aria-label", "Open " + mod.name);
+    const p = el("p");
+    p.append(open);
+    entry.append(p);
+  }
+
+  entry.append(makeMeta(mod));
+  return entry;
 }
 
 function renderFeed() {
-  const feed = document.getElementById("feed");
+  const feed = document.getElementById("creations");
   if (!feed) {
     return;
   }
-  for (const mod of mods) {
-    feed.append(makeCard(mod));
+
+  // ?category=utilities shows just that category.
+  const wanted = new URLSearchParams(location.search).get("category");
+  const name = categories().find((c) => slug(c) === wanted);
+
+  if (name) {
+    feed.append(el("h2", "section-heading", name));
+    for (const mod of mods) {
+      if (mod.category === name) {
+        feed.append(makeEntry(mod));
+      }
+    }
+    return;
+  }
+
+  feed.append(el("h2", "section-heading", "Latest release"), makeEntry(mods[0]));
+  if (mods.length > 1) {
+    feed.append(el("h2", "section-heading", "More creations"));
+    for (const mod of mods.slice(1)) {
+      feed.append(makeEntry(mod));
+    }
   }
 }
 
 function makeSection(title) {
   const section = el("section", "detail-section");
-  section.append(el("h2", "", title));
+  section.append(el("h2", "section-heading", title));
   return section;
 }
 
 function makeVideo(mod) {
   const section = makeSection("Video");
-  if (!mod.video) {
-    section.append(el("p", "video-empty", "Video coming soon!"));
-    return section;
-  }
   const wrap = el("div", "video");
   const frame = el("iframe");
   // youtube-nocookie avoids tracking cookies until the video is played.
@@ -167,18 +234,15 @@ function renderDetail() {
 
   if (!mod) {
     box.append(
-      el("h1", "", "Mod not found"),
-      el("p", "", "That mod doesn't exist (yet!). Head back to see them all.")
+      el("h1", "detail-title", "Creation not found"),
+      el("p", "", "That one doesn't exist (yet!). Head back to see them all.")
     );
     return;
   }
 
-  document.title = mod.name + " | Lemondrop Mods";
+  document.title = mod.name + " | lemondrop mods";
 
-  const card = el("article", "card detail");
-  const body = el("div", "card-body");
-
-  body.append(makeStatus(mod.status), el("h1", "detail-title", mod.name));
+  box.append(makeImage(mod), el("h1", "detail-title", mod.name), makeMeta(mod));
 
   const about = makeSection("About");
   for (const text of mod.description) {
@@ -196,16 +260,16 @@ function renderDetail() {
   const list = el("ul", "detail-links");
   for (const item of mod.links) {
     const li = el("li");
-    const a = el("a", "pill", item.label);
-    a.href = item.url;
-    li.append(a);
+    li.append(link(item.label + " →", item.url));
     list.append(li);
   }
   links.append(list);
 
-  body.append(about, install, makeVideo(mod), links);
-  card.append(makeImage(mod), body);
-  box.append(card);
+  box.append(about, install);
+  if (mod.video) {
+    box.append(makeVideo(mod));
+  }
+  box.append(links);
 }
 
 renderProfile();

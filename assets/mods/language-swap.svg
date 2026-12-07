@@ -1,15 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
-  <!-- Card art for Language Swap: flat style -->
-  <rect width="640" height="360" fill="#00c2ee"/>
-  <circle cx="70" cy="320" r="120" fill="#2fd0f3"/>
-  <circle cx="590" cy="40" r="90" fill="#2fd0f3"/>
-  <!-- Left bubble: white with navy text -->
-  <path d="M90 90 h170 a26 26 0 0 1 26 26 v80 a26 26 0 0 1 -26 26 h-110 l-40 34 v-34 h-20 a26 26 0 0 1 -26 -26 v-80 a26 26 0 0 1 26 -26z" fill="#fff"/>
-  <!-- Right bubble: navy with white text -->
-  <path d="M380 120 h170 a26 26 0 0 1 26 26 v80 a26 26 0 0 1 -26 26 h-20 v34 l-40 -34 h-110 a26 26 0 0 1 -26 -26 v-80 a26 26 0 0 1 26 -26z" fill="#162a45"/>
-  <g font-family="Futura, 'Century Gothic', 'Helvetica Neue', Arial, sans-serif" font-weight="700" text-anchor="middle">
-    <text x="175" y="185" font-size="80" fill="#162a45">Aa</text>
-    <text x="465" y="215" font-size="80" fill="#fff">Яя</text>
+  <!-- Card art for Language Swap: Strawberry Lemonade -->
+  <rect width="640" height="360" fill="#fbe59a"/>
+  <rect x="64" y="48" width="512" height="264" rx="4" fill="#fff9f1"/>
+  <g font-family="Georgia, 'Times New Roman', serif" fill="#49383e" text-anchor="middle">
+    <text x="215" y="205" font-size="92">Aa</text>
+    <text x="320" y="200" font-size="56">→</text>
+    <text x="425" y="205" font-size="92">Яя</text>
   </g>
-  <path d="M302 170 h34 m-12 -12 l12 12 l-12 12" fill="none" stroke="#162a45" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="320" y="282" font-family="Georgia, 'Times New Roman', serif" font-size="20" fill="#9c4561" text-anchor="middle">lemondrop mods</text>
 </svg>

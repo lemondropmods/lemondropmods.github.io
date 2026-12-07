@@ -3,44 +3,54 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lemondrop Mods</title>
-  <meta name="description" content="Small, friendly mods and browser tools for The Sims 4.">
+  <title>lemondrop mods</title>
+  <meta name="description" content="Mods and utilities for The Sims 4.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/fraunces-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/dm-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <a class="skip" href="#feed">Skip to mods</a>
+  <a class="skip" href="#creations">Skip to creations</a>
 
-  <div class="layout">
-    <aside class="sidebar">
-      <header class="brand">
-        <img class="logo" src="assets/favicon.svg" alt="" width="44" height="44">
-        <h1 class="brand-name">Lemondrop Mods</h1>
-        <p class="tagline">Small, sweet fixes and tools for The Sims 4.</p>
-      </header>
-      <div id="profile" class="profile"></div>
-    </aside>
+  <div class="page">
+    <header class="site-header">
+      <h1 class="site-title">
+        <a href="./">
+          <img class="logo" src="assets/favicon.svg" alt="" width="40" height="40">
+          lemondrop mods
+        </a>
+      </h1>
+      <p class="subtitle">mods &amp; utilities for the sims 4</p>
+    </header>
 
-    <main id="feed" class="feed" aria-label="Mods">
-      <!-- Cards are added by script.js -->
-      <noscript>
-        <p class="note">
-          Turn on JavaScript to see the full list, or go straight to
-          <a href="https://lemondropmods.github.io/sims4-language-swap/">Language Swap</a>.
-        </p>
-      </noscript>
-    </main>
+    <div class="layout">
+      <aside class="sidebar">
+        <section id="about" class="about" aria-label="About me"></section>
+        <nav id="browse" class="browse" aria-label="Browse creations"></nav>
+      </aside>
+
+      <main id="creations" class="feed">
+        <!-- Entries are added by script.js -->
+        <noscript>
+          <p>
+            Turn on JavaScript to see the full list, or go straight to
+            <a href="https://lemondropmods.github.io/sims4-language-swap/">Language Swap</a>.
+          </p>
+        </noscript>
+      </main>
+    </div>
+
+    <footer class="site-footer">
+      <p>
+        <a href="https://github.com/lemondropmods">lemondrop mods on GitHub</a>
+      </p>
+      <p>
+        Not affiliated with or endorsed by Electronic Arts or Maxis.
+        The Sims is a trademark of Electronic Arts Inc.
+      </p>
+    </footer>
   </div>
-
-  <footer class="site-footer">
-    <p>
-      <a href="https://github.com/lemondropmods">Lemondrop Mods on GitHub</a>
-    </p>
-    <p class="disclaimer">
-      Not affiliated with or endorsed by Electronic Arts or Maxis.
-      The Sims is a trademark of Electronic Arts Inc.
-    </p>
-  </footer>
 
   <script src="script.js"></script>
 </body>
