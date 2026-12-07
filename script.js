@@ -2,8 +2,8 @@
 const profile = {
   pfp: "assets/pfp.png",
   pfpAlt: "A Sim with curly pink hair and freckles, waving",
-  greeting: "Sul sul! ♡",
-  intro: "Welcome to Lemondrop Mods! I make mods and tools for The Sims 4.",
+  greeting: "Sul Sul! ♡",
+  intro: "Welcome to Lemondrop Mods! I am a part time Sims 4 modder and a full time player.",
   // Text links. Add more here once they have real URLs.
   socials: [
     { label: "GitHub", url: "https://github.com/lemondropmods" }
@@ -22,8 +22,8 @@ const mods = [
     blurb: "Fix a game stuck in the wrong language, right in your browser. No uploads required.",
     category: "Utilities",
     status: "live",
-    image: "assets/mods/language-swap.svg",
-    imageAlt: "Aa, an arrow, and Яя on a cream card with a lemon-yellow frame",
+    image: "assets/language_swap_thumb.png",
+    imageAlt: "Language Swap: a Sim with curly pink hair lying on a colorful bed, typing on a laptop",
     url: "https://lemondropmods.github.io/sims4-language-swap/",
     description: [
       "Is your Sims 4 stuck in the wrong language? Language Swap makes one small mod file that shows the game in the language you want.",
