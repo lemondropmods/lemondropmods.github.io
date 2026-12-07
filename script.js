@@ -1,7 +1,7 @@
-// Sidebar info. Swap in your real pfp and coffee link here.
+// Sidebar info. Swap in your real coffee link here.
 const profile = {
-  pfp: "assets/pfp-placeholder.svg",
-  pfpAlt: "Lemondrop Mods profile picture",
+  pfp: "assets/pfp.png",
+  pfpAlt: "A Sim with curly pink hair and freckles, waving",
   intro: "Hi! I make small, friendly mods and tools for The Sims 4. Grab a lemon drop and look around.",
   github: "https://github.com/lemondropmods",
   coffee: "#" // Placeholder, not shown yet: put your coffee link here
