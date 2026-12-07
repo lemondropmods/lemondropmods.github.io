@@ -113,10 +113,11 @@ img {
   color: var(--rose-dark);
 }
 
+/* The lemon emoji, drawn by each device's own emoji set */
 .logo {
-  width: 0.95em;
-  height: 0.95em;
-  vertical-align: -0.08em;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  font-size: 0.65em;
+  vertical-align: 0.15em;
   margin-right: 0.15em;
 }
 
