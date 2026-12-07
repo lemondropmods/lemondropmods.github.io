@@ -10,6 +10,9 @@ const profile = {
 // GitHub mark (from GitHub's Octicons)
 const githubLogo = '<svg viewBox="0 0 16 16" width="36" height="36" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>';
 
+// Wrench icon (from Lucide, ISC license)
+const wrenchIcon = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>';
+
 // All mods live here. To add one, add an object to this array.
 // status: "live", "beta", or "soon"
 // video: a YouTube video ID (the part after "v="), or "" for none yet
@@ -70,7 +73,14 @@ function makeImage(mod) {
   img.alt = mod.imageAlt;
   img.width = 640;
   img.height = 360;
-  return img;
+
+  // Wrench badge marks custom content, like in the game's catalog.
+  const badge = el("span", "cc-badge");
+  badge.innerHTML = wrenchIcon;
+
+  const thumb = el("div", "thumb");
+  thumb.append(img, badge);
+  return thumb;
 }
 
 function renderProfile() {

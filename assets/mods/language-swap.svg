@@ -1,13 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
-  <!-- Placeholder card art for Language Swap -->
-  <rect width="640" height="360" fill="#ffe45c"/>
-  <g fill="#fffdf6" stroke="#2b2233" stroke-width="5" stroke-linejoin="round">
-    <path d="M90 90 h170 a26 26 0 0 1 26 26 v80 a26 26 0 0 1 -26 26 h-110 l-40 34 v-34 h-20 a26 26 0 0 1 -26 -26 v-80 a26 26 0 0 1 26 -26z"/>
-    <path d="M380 120 h170 a26 26 0 0 1 26 26 v80 a26 26 0 0 1 -26 26 h-20 v34 l-40 -34 h-110 a26 26 0 0 1 -26 -26 v-80 a26 26 0 0 1 26 -26z" fill="#ff8fb1"/>
+  <!-- Card art for Language Swap: flat style -->
+  <rect width="640" height="360" fill="#00c2ee"/>
+  <circle cx="70" cy="320" r="120" fill="#2fd0f3"/>
+  <circle cx="590" cy="40" r="90" fill="#2fd0f3"/>
+  <!-- Left bubble: white with navy text -->
+  <path d="M90 90 h170 a26 26 0 0 1 26 26 v80 a26 26 0 0 1 -26 26 h-110 l-40 34 v-34 h-20 a26 26 0 0 1 -26 -26 v-80 a26 26 0 0 1 26 -26z" fill="#fff"/>
+  <!-- Right bubble: navy with white text -->
+  <path d="M380 120 h170 a26 26 0 0 1 26 26 v80 a26 26 0 0 1 -26 26 h-20 v34 l-40 -34 h-110 a26 26 0 0 1 -26 -26 v-80 a26 26 0 0 1 26 -26z" fill="#162a45"/>
+  <g font-family="Futura, 'Century Gothic', 'Helvetica Neue', Arial, sans-serif" font-weight="700" text-anchor="middle">
+    <text x="175" y="185" font-size="80" fill="#162a45">Aa</text>
+    <text x="465" y="215" font-size="80" fill="#fff">Яя</text>
   </g>
-  <g font-family="system-ui, sans-serif" font-weight="800" fill="#2b2233" text-anchor="middle">
-    <text x="175" y="185" font-size="80">Aa</text>
-    <text x="465" y="215" font-size="80">Яя</text>
-  </g>
-  <path d="M302 170 h34 m-12 -12 l12 12 l-12 12" fill="none" stroke="#2b2233" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M302 170 h34 m-12 -12 l12 12 l-12 12" fill="none" stroke="#162a45" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

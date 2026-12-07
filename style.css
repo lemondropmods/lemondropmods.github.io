@@ -1,13 +1,23 @@
+/* Layout test: flat game-menu look (see CLAUDE.md "Layout (test)") */
 :root {
-  --lemon: #ffe45c;
-  --lemon-soft: #fff6c2;
-  --paper: #fffdf6;
-  --pink: #ff8fb1;
-  --pink-dark: #c2185b;
-  --ink: #2b2233;
-  --ink-soft: #5a4f63;
-  --dot: #e9e2c8;
-  --radius: 18px;
+  --navy: #162a45;
+  --bg: #f0f3f8;
+  --card: #fff;
+  --cyan: #00c2ee;
+  --cyan-dark: #0089a8;
+  --green: #139d0c;
+  --green-soft: #dff7d8;
+  --ink: #162a45;
+  --ink-soft: #4a5a70;
+  --line: #dbe2ec;
+  --radius: 12px;
+  /* Bold offset shadows, like the first design */
+  --border: 2px solid var(--navy);
+  --pop: 5px 5px 0 var(--cyan);
+  --pop-hover: 7px 8px 0 var(--cyan);
+  --pop-side: 5px 5px 0 var(--green);
+  --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-head: Futura, "Century Gothic", "Trebuchet MS", var(--font);
 }
 
 * {
@@ -16,23 +26,32 @@
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font);
   font-size: 1.05rem;
+  font-weight: 500;
   line-height: 1.55;
   color: var(--ink);
-  background-color: var(--paper);
-  /* Dotted grid (turned off to try a plain background)
-  background-image: radial-gradient(var(--dot) 1.5px, transparent 1.5px);
-  background-size: 22px 22px;
-  */
+  background: var(--bg);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
 
+h1,
+h2,
+h3,
+.brand-name {
+  font-family: var(--font-head);
+  font-weight: 700;
+}
+
 a {
-  color: var(--pink-dark);
+  color: var(--cyan-dark);
   text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--green);
 }
 
 img {
@@ -41,7 +60,7 @@ img {
 }
 
 :focus-visible {
-  outline: 3px solid var(--ink);
+  outline: 3px solid var(--navy);
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -51,8 +70,8 @@ img {
   left: 1rem;
   top: -3rem;
   z-index: 10;
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--navy);
+  color: #fff;
   padding: 0.5rem 0.9rem;
   border-radius: 8px;
 }
@@ -75,44 +94,50 @@ img {
 
 /* Sidebar */
 .sidebar {
-  background: #fff;
-  border: 2px solid var(--ink);
+  background: var(--card);
+  border: var(--border);
   border-radius: var(--radius);
-  box-shadow: 5px 5px 0 var(--pink);
-  padding: 1.25rem;
+  box-shadow: var(--pop-side);
+  overflow: hidden;
   text-align: center;
   align-self: start;
 }
 
+/* Navy header band, like a game menu panel */
+.brand {
+  background: var(--navy);
+  color: #fff;
+  padding: 1.25rem 1rem 1.1rem;
+}
+
 .logo {
   display: block;
-  margin: 0 auto 0.25rem;
-  transform: rotate(-8deg);
+  margin: 0 auto 0.35rem;
 }
 
 .brand-name {
   display: inline-block;
   margin: 0;
   font-size: 1.5rem;
-  font-weight: 800;
-  white-space: nowrap;
   line-height: 1.15;
-  color: var(--ink);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  color: #fff;
   text-decoration: none;
-  background: linear-gradient(transparent 55%, var(--lemon) 55%);
-  padding: 0 0.25rem;
+}
+
+a.brand-name:hover {
+  color: var(--cyan);
 }
 
 .tagline {
-  margin: 0.4rem 0 0;
-  font-size: 0.95rem;
-  color: var(--ink-soft);
+  margin: 0.35rem 0 0;
+  font-size: 0.9rem;
+  color: #c9d6e8;
 }
 
 .profile {
-  margin-top: 1rem;
-  padding-top: 1rem;
-  border-top: 2px dashed var(--dot);
+  padding: 1.25rem;
 }
 
 .pfp {
@@ -121,55 +146,58 @@ img {
   width: 120px;
   height: 120px;
   border-radius: 50%;
-  border: 3px solid var(--ink);
+  border: 4px solid var(--cyan);
   object-fit: cover;
 }
 
 .intro {
   margin: 0.75rem 0;
   font-size: 0.95rem;
+  color: var(--ink-soft);
 }
 
-.detail-links {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.6rem;
-}
-
-.pill {
-  display: inline-block;
-  background: var(--pink);
-  color: var(--ink);
-  font-weight: 700;
-  text-decoration: none;
-  padding: 0.55rem 1rem;
-  border: 2px solid var(--ink);
-  border-radius: 999px;
-  min-height: 44px;
-  transition: transform 0.1s ease;
-}
-
+/* Round icon button */
 .icon-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
-  color: var(--ink);
+  width: 52px;
+  height: 52px;
+  color: var(--navy);
+  background: var(--bg);
+  border: var(--border);
   border-radius: 50%;
-  transition: transform 0.1s ease, color 0.1s ease;
+  transition: transform 0.1s ease, background 0.1s ease;
+}
+
+.icon-link svg {
+  width: 30px;
+  height: 30px;
 }
 
 .icon-link:hover {
-  color: var(--pink-dark);
-  transform: translateY(-2px);
+  color: var(--navy);
+  background: rgba(22, 42, 69, 0.12);
+  transform: scale(1.08);
+}
+
+.pill {
+  display: inline-block;
+  background: var(--cyan);
+  color: var(--navy);
+  font-weight: 700;
+  text-decoration: none;
+  padding: 0.6rem 1.1rem;
+  border: var(--border);
+  border-radius: 10px;
+  min-height: 44px;
+  box-shadow: 3px 3px 0 var(--navy);
+  transition: transform 0.1s ease, background 0.1s ease;
 }
 
 .pill:hover {
+  color: #fff;
+  background: var(--green);
   transform: translateY(-2px);
 }
 
@@ -185,17 +213,21 @@ img {
 
 .card {
   position: relative;
-  background: #fff;
-  border: 2px solid var(--ink);
+  background: var(--card);
+  border: var(--border);
   border-radius: var(--radius);
-  box-shadow: 5px 5px 0 var(--lemon);
+  box-shadow: var(--pop);
   overflow: hidden;
   transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
 
 .feed > .card:hover {
   transform: translateY(-3px);
-  box-shadow: 7px 8px 0 var(--lemon);
+  box-shadow: var(--pop-hover);
+}
+
+.thumb {
+  position: relative;
 }
 
 .mod-img {
@@ -203,7 +235,24 @@ img {
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  border-bottom: 2px solid var(--ink);
+  border-bottom: var(--border);
+}
+
+/* Wrench in the corner marks custom content */
+.cc-badge {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  color: var(--navy);
+  border: var(--border);
+  border-radius: 50%;
+  box-shadow: 2px 2px 0 var(--navy);
 }
 
 .card-body {
@@ -237,7 +286,7 @@ img {
 }
 
 .card:focus-within {
-  outline: 3px solid var(--ink);
+  outline: 3px solid var(--navy);
   outline-offset: 4px;
 }
 
@@ -245,18 +294,20 @@ img {
   display: inline-block;
   font-size: 0.8rem;
   font-weight: 700;
-  padding: 0.1rem 0.6rem;
-  border-radius: 999px;
-  border: 1.5px solid var(--ink);
-  background: var(--lemon-soft);
+  padding: 0.15rem 0.65rem;
+  border-radius: 8px;
+  background: var(--line);
+  color: var(--navy);
 }
 
 .status-live {
-  background: #c9f2d0;
+  background: var(--green-soft);
+  color: #0b6b06;
 }
 
-.status-soon {
-  background: #ececec;
+.status-beta {
+  background: #d6f4fb;
+  color: #005f75;
 }
 
 /* Detail page */
@@ -293,14 +344,24 @@ img {
   margin-bottom: 0.4rem;
 }
 
+.steps li::marker {
+  color: var(--cyan-dark);
+  font-weight: 700;
+}
+
 .detail-links {
-  justify-content: flex-start;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
 }
 
 .video {
   aspect-ratio: 16 / 9;
-  border: 2px solid var(--ink);
-  border-radius: 12px;
+  border: var(--border);
+  border-radius: var(--radius);
   overflow: hidden;
 }
 
@@ -315,16 +376,18 @@ img {
   margin: 0;
   padding: 2rem 1rem;
   text-align: center;
-  background: var(--lemon-soft);
+  background: var(--bg);
   border: 2px dashed var(--ink-soft);
-  border-radius: 12px;
+  border-radius: var(--radius);
   color: var(--ink-soft);
 }
 
 .note {
-  background: var(--lemon-soft);
+  background: var(--card);
   padding: 1rem;
+  border: var(--border);
   border-radius: var(--radius);
+  box-shadow: var(--pop);
 }
 
 /* Footer */
@@ -332,7 +395,16 @@ img {
   text-align: center;
   font-size: 0.9rem;
   padding: 1.5rem 1.25rem 2rem;
-  border-top: 2px dashed var(--dot);
+  background: var(--navy);
+  color: #c9d6e8;
+}
+
+.site-footer a {
+  color: var(--cyan);
+}
+
+.site-footer a:hover {
+  color: #fff;
 }
 
 .site-footer p {
@@ -340,9 +412,12 @@ img {
 }
 
 .site-footer .disclaimer {
-  color: var(--ink-soft);
   max-width: 34rem;
   margin: 0.3rem auto;
+}
+
+.site-footer :focus-visible {
+  outline-color: #fff;
 }
 
 /* Wider screens: sidebar on the left, feed in the center */
