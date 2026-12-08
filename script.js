@@ -14,7 +14,8 @@ const profile = {
 // All mods live here. Newest first: the first one shows as "Latest release".
 // category: shown under the entry and listed in the sidebar
 // status: "live", "beta", or "soon" (only non-live ones are shown)
-// video: a YouTube video ID (the part after "v="), or "" to hide the video section
+// video: a YouTube video ID (the part after "v="), a local .mp4 path, or "" to hide it
+// poster: optional still image shown before a local video plays
 const mods = [
   {
     id: "language-swap",
@@ -37,7 +38,8 @@ const mods = [
       "In the game, go to Game Options > Other and turn on Enable Custom Content and Mods.",
       "Restart the game."
     ],
-    video: "",
+    video: "assets/language_swap_tut_web.mp4",
+    poster: "assets/language_swap_tut_poster.jpg",
     links: [
       { label: "Open Language Swap", url: "https://lemondropmods.github.io/sims4-language-swap/" },
       { label: "Source code on GitHub", url: "https://github.com/lemondropmods/sims4-language-swap" }
@@ -211,6 +213,23 @@ function makeSection(title) {
 function makeVideo(mod) {
   const section = makeSection("Video");
   const wrap = el("div", "video");
+
+  // Local file: use the browser's own player.
+  if (mod.video.endsWith(".mp4")) {
+    const player = el("video");
+    player.src = mod.video;
+    player.controls = true;
+    player.preload = "metadata";
+    player.playsInline = true;
+    if (mod.poster) {
+      player.poster = mod.poster;
+    }
+    player.setAttribute("aria-label", mod.name + " video tutorial");
+    wrap.append(player);
+    section.append(wrap);
+    return section;
+  }
+
   const frame = el("iframe");
   // youtube-nocookie avoids tracking cookies until the video is played.
   frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(mod.video);
