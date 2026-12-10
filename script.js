@@ -16,7 +16,36 @@ const profile = {
 // status: "live", "beta", or "soon" (only non-live ones are shown)
 // video: a YouTube video ID (the part after "v="), a local .mp4 path, or "" to hide it
 // poster: optional still image shown before a local video plays
+// tags: optional short labels shown after the category
+// action: optional label for the url link (default "Open tool →")
 const mods = [
+  {
+    id: "secret-parentage",
+    name: "Secret Parentage",
+    blurb: "A child born from an affair grows up believing their parent's spouse is their parent, until the truth comes out when they become a teen.",
+    category: "Gameplay",
+    tags: ["Script mod", "Base game only"],
+    status: "live",
+    image: "assets/mods/secret-parentage.svg",
+    imageAlt: "Secret Parentage: a question mark with an arrow pointing to an exclamation mark",
+    url: "https://lemondropmods.github.io/sims4-secret-parentage/",
+    action: "Visit mod page →",
+    description: [
+      "A child born from an affair grows up believing their parent's spouse is their parent, until the truth comes out when they become a teen.",
+      "This is a script mod. It works with the base game, no packs needed."
+    ],
+    steps: [
+      "Download SecretParentage.ts4script.",
+      "Move it into Documents > Electronic Arts > The Sims 4 > Mods. Script mods can go at most one folder deep inside Mods.",
+      "In the game, go to Game Options > Other and turn on Enable Custom Content and Mods and Script Mods Allowed.",
+      "Restart the game."
+    ],
+    video: "",
+    links: [
+      { label: "Download SecretParentage.ts4script", url: "https://github.com/lemondropmods/sims4-secret-parentage/releases/latest/download/SecretParentage.ts4script" },
+      { label: "Mod page", url: "https://lemondropmods.github.io/sims4-secret-parentage/" }
+    ]
+  },
   {
     id: "language-swap",
     name: "Language Swap",
@@ -87,9 +116,12 @@ function makeImage(mod) {
   return img;
 }
 
-// "Utilities · Beta"
+// "Gameplay · Script mod · Beta"
 function makeMeta(mod) {
   let text = mod.category;
+  if (mod.tags) {
+    text += " · " + mod.tags.join(" · ");
+  }
   if (statusLabels[mod.status]) {
     text += " · " + statusLabels[mod.status];
   }
@@ -164,7 +196,7 @@ function makeEntry(mod) {
   entry.append(pic, title, el("p", "entry-blurb", mod.blurb));
 
   if (mod.url) {
-    const open = link("Open tool →", mod.url, "action");
+    const open = link(mod.action || "Open tool →", mod.url, "action");
     open.setAttribute("aria-label", "Open " + mod.name);
     const p = el("p");
     p.append(open);
