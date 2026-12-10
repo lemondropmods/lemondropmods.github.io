@@ -26,8 +26,8 @@ const mods = [
     category: "Gameplay",
     tags: ["Script mod", "Base game only"],
     status: "live",
-    image: "assets/mods/secret-parentage.svg",
-    imageAlt: "Secret Parentage: a question mark with an arrow pointing to an exclamation mark",
+    image: "assets/secret_parentage_thumb.png",
+    imageAlt: "Secret Parentage: a Sim with curly pink hair covers their face in tears, while a blonde Sim and a red-haired Sim argue on the other side of a yellow lightning bolt",
     url: "https://lemondropmods.github.io/sims4-secret-parentage/",
     action: "Visit mod page →",
     description: [
