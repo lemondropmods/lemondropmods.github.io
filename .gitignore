@@ -3,3 +3,4 @@ CLAUDE.md
 .DS_Store
 # Full-size recording (over GitHub 100 MB limit)
 assets/language_swap_tut.mp4
+.vscode/
